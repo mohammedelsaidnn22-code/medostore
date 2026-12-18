@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
-
 * {
     margin: 0;
     padding: 0;
@@ -7,66 +5,141 @@
     font-family: 'Cairo', sans-serif;
 }
 
+@property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
 body {
-    background: #030712;
+    background: #030306;
     color: #f3f4f6;
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 24px;
+    padding: 28px 16px;
     position: relative;
     overflow-x: hidden;
 }
 
-/* خلفية تفاعلية بوهج نيون هادئ وفخم */
-body::before {
-    content: '';
-    position: absolute;
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, rgba(147, 51, 234, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
-    top: -100px;
-    left: -100px;
+/* خلفية 3D */
+#bg-3d {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
     z-index: 0;
+    pointer-events: none;
 }
 
-body::after {
-    content: '';
-    position: absolute;
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
-    bottom: -100px;
-    right: -100px;
-    z-index: 0;
+/* إشعار النسخ */
+.toast {
+    position: fixed;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-120px);
+    background: linear-gradient(135deg, #fff1b8, #d4af37, #8f650b);
+    color: #050505;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 14px 34px rgba(212, 175, 55, 0.55);
+    z-index: 999;
+    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
+.toast.show {
+    transform: translateX(-50%) translateY(0);
+}
+
+/* الحاوية الرئيسية - حافة متحركة */
 .container {
+    --angle: 0deg;
     width: 100%;
     max-width: 520px;
-    background: rgba(17, 24, 39, 0.7);
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 32px;
-    padding: 40px 28px;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    padding: 3.5px;
+    border-radius: 34px;
     position: relative;
-    z-index: 1;
+    z-index: 2;
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 0.16s ease-out;
+    background: conic-gradient(
+        from var(--angle),
+        transparent 0deg,
+        #d4af37 32deg,
+        #fff4c2 62deg,
+        transparent 108deg,
+        transparent 185deg,
+        #00f3ff 218deg,
+        #d4af37 252deg,
+        transparent 300deg
+    );
+    animation: spinEdge 4.2s linear infinite;
+    box-shadow:
+        0 35px 90px rgba(0, 0, 0, 0.95),
+        0 0 38px rgba(212, 175, 55, 0.18);
 }
 
-/* الهيدر الفخم */
+.container::before {
+    content: '';
+    position: absolute;
+    inset: -7px;
+    border-radius: 40px;
+    background: conic-gradient(
+        from var(--angle),
+        transparent 0deg,
+        rgba(212, 175, 55, 0.55) 60deg,
+        transparent 140deg,
+        rgba(0, 243, 255, 0.35) 230deg,
+        transparent 320deg
+    );
+    filter: blur(20px);
+    opacity: 0.65;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes spinEdge {
+    to {
+        --angle: 360deg;
+    }
+}
+
+/* فصلنا الـ blur عن preserve-3d عشان العمق يشتغل بجد */
+.container-inner {
+    background: linear-gradient(165deg, rgba(10, 10, 16, 0.82), rgba(4, 4, 8, 0.90));
+    backdrop-filter: blur(11px);
+    -webkit-backdrop-filter: blur(11px);
+    border-radius: 31px;
+    padding: 36px 26px;
+    position: relative;
+    transform: translateZ(0);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.layer-3d {
+    position: relative;
+}
+
+/* الهيدر */
 .profile-header {
     text-align: center;
-    margin-bottom: 35px;
+    margin-bottom: 30px;
 }
 
 .avatar-container {
     position: relative;
-    width: 130px;
-    height: 130px;
-    margin: 0 auto 20px;
+    width: 132px;
+    height: 132px;
+    margin: 0 auto 18px;
 }
 
 .store-logo {
@@ -74,43 +147,65 @@ body::after {
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
-    border: 4px solid #1f2937;
+    border: 3px solid #f0cf6b;
     position: relative;
     z-index: 2;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.9);
 }
 
 .glow-effect {
+    --angle: 0deg;
     position: absolute;
-    top: -4px;
-    left: -4px;
-    right: -4px;
-    bottom: -4px;
-    background: linear-gradient(135deg, #06b6d4, #9333ea, #ec4899);
+    inset: -7px;
     border-radius: 50%;
+    background: conic-gradient(from var(--angle), #fff4c2, #d4af37, #00f3ff, #fff4c2);
+    filter: blur(11px);
+    opacity: 0.85;
     z-index: 1;
-    filter: blur(8px);
-    opacity: 0.8;
-    animation: pulseGlow 4s ease-in-out infinite alternate;
+    animation: spinEdge 3.2s linear infinite;
 }
 
-@keyframes pulseGlow {
-    0% { transform: scale(0.97); opacity: 0.6; }
-    100% { transform: scale(1.03); opacity: 1; }
+.store-title-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 6px;
 }
 
 .profile-header h1 {
-    font-size: 30px;
+    font-size: 32px;
     font-weight: 900;
-    letter-spacing: 1.5px;
-    color: #ffffff;
-    margin-bottom: 6px;
+    letter-spacing: 2px;
     text-transform: uppercase;
+    background: linear-gradient(135deg, #ffffff 0%, #fff1b8 50%, #d4af37 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.verified-badge-motion {
+    width: 24px;
+    height: 24px;
+    background: linear-gradient(135deg, #fff1b8, #d4af37);
+    color: #050505;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.8);
+    animation: badgePulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes badgePulse {
+    0% { transform: scale(0.95); }
+    100% { transform: scale(1.12); box-shadow: 0 0 26px rgba(212, 175, 55, 1); }
 }
 
 .tagline {
     font-size: 14px;
-    color: #9ca3af;
+    color: #c4c7d0;
     margin-bottom: 16px;
     font-weight: 600;
 }
@@ -119,10 +214,10 @@ body::after {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(16, 185, 129, 0.1);
-    border: 1px solid rgba(16, 185, 129, 0.3);
-    padding: 6px 16px;
-    border-radius: 100px;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    padding: 6px 18px;
+    border-radius: 999px;
     font-size: 12px;
     color: #34d399;
     font-weight: 700;
@@ -133,57 +228,53 @@ body::after {
     height: 8px;
     background-color: #34d399;
     border-radius: 50%;
-    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
     animation: pulseAnim 1.5s infinite;
 }
 
 @keyframes pulseAnim {
-    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
-    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
-    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.75); }
+    70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
 }
 
-/* الأقسام والعناوين */
+/* الأقسام */
 .links-section {
-    margin-bottom: 25px;
+    margin-bottom: 22px;
 }
 
 .links-section h2 {
     font-size: 14px;
-    color: #9ca3af;
+    color: #f0cf6b;
     margin-bottom: 12px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
+    font-weight: 800;
     display: flex;
     align-items: center;
     gap: 8px;
     padding-right: 4px;
 }
 
-.links-section h2 i {
-    color: #06b6d4;
-}
-
-/* الأزرار العصرية المتميزة */
+/* الأزرار */
 .custom-btn {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: rgba(31, 41, 55, 0.5);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    padding: 16px 20px;
-    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-right: 4px solid #d4af37;
+    padding: 15px 18px;
+    border-radius: 16px;
     color: #fff;
     text-decoration: none;
-    margin-bottom: 12px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-bottom: 11px;
+    transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
     font-weight: 700;
     font-size: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
 }
 
 .custom-btn i:first-child {
     font-size: 20px;
-    width: 28px;
+    width: 30px;
     text-align: center;
 }
 
@@ -195,56 +286,71 @@ body::after {
 
 .arrow {
     font-size: 12px;
-    color: #4b5563;
-    transition: transform 0.3s ease, color 0.3s ease;
+    color: #888d9c;
+    transition: transform 0.25s ease, color 0.25s ease;
 }
 
 .custom-btn:hover {
-    background: rgba(31, 41, 55, 0.9);
-    border-color: rgba(6, 182, 212, 0.4);
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    background: rgba(212, 175, 55, 0.14);
+    border-color: rgba(255, 244, 194, 0.65);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 28px rgba(0, 0, 0, 0.6), 0 0 18px rgba(212, 175, 55, 0.22);
 }
 
 .custom-btn:hover .arrow {
-    transform: translateX(-4px);
-    color: #06b6d4;
+    transform: translateX(-5px);
+    color: #fff4c2;
 }
 
-/* ألوان الأيقونات */
-.whatsapp-btn i:first-child { color: #22c55e; }
-.channel-btn i:first-child { color: #06b6d4; }
-.fb-btn i:first-child { color: #3b82f6; }
-.insta-btn i:first-child { color: #ec4899; }
-.guarantee-btn i:first-child { color: #eab308; }
+.whatsapp-btn { border-right-color: #25D366; }
+.whatsapp-btn i:first-child { color: #25D366; }
 
-/* مربعات الدفع والنسخ الاحترافية */
+.channel-btn { border-right-color: #00f3ff; }
+.channel-btn i:first-child { color: #00f3ff; }
+
+.fb-btn { border-right-color: #1877F2; }
+.fb-btn i:first-child { color: #1877F2; }
+
+.insta-btn { border-right-color: #e1306c; }
+.insta-btn i:first-child { color: #e1306c; }
+
+.telegram-btn { border-right-color: #0088cc; }
+.telegram-btn i:first-child { color: #0088cc; }
+
+.instapay-link-btn { border-right-color: #a855f7; }
+.instapay-link-btn i:first-child { color: #c084fc; }
+
+.guarantee-btn { border-right-color: #d4af37; }
+.guarantee-btn i:first-child { color: #fff4c2; }
+
+/* صناديق الدفع */
 .copy-box {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: rgba(31, 41, 55, 0.5);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    padding: 14px 18px;
-    border-radius: 18px;
-    margin-bottom: 12px;
-    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(212, 175, 55, 0.26);
+    padding: 13px 16px;
+    border-radius: 16px;
+    margin-bottom: 11px;
+    transition: all 0.25s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
 }
 
 .copy-box:hover {
-    border-color: rgba(255, 255, 255, 0.15);
-    background: rgba(31, 41, 55, 0.8);
+    border-color: rgba(255, 244, 194, 0.7);
+    background: rgba(255, 255, 255, 0.075);
 }
 
 .copy-box .info {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
 }
 
 .copy-box .info i {
     font-size: 22px;
-    color: #06b6d4;
+    color: #f0cf6b;
     width: 28px;
     text-align: center;
 }
@@ -265,65 +371,58 @@ body::after {
 }
 
 .copy-btn {
-    background: rgba(6, 182, 212, 0.1);
-    border: 1px solid rgba(6, 182, 212, 0.3);
-    color: #22d3ee;
-    padding: 8px 14px;
+    background: linear-gradient(135deg, #fff1b8, #d4af37, #8f650b);
+    border: none;
+    color: #050505;
+    padding: 8px 16px;
     border-radius: 10px;
     cursor: pointer;
     font-size: 13px;
-    font-weight: 700;
-    transition: all 0.2s ease;
+    font-weight: 900;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
     display: flex;
     align-items: center;
     gap: 6px;
 }
 
 .copy-btn:hover {
-    background: #06b6d4;
-    color: #030712;
-    box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
 }
 
 /* الفوتر */
 footer {
     text-align: center;
-    margin-top: 25px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
     font-size: 12px;
-    color: #6b7280;
+    color: #9398a6;
 }
 
 footer span {
-    color: #06b6d4;
-    font-weight: 700;
+    color: #f0cf6b;
+    font-weight: 800;
 }
 
-/* الموبايل والشاشات الصغيرة */
+/* الموبايل */
 @media (max-width: 480px) {
-    body {
-        padding: 12px;
-    }
     .container {
-        padding: 28px 18px;
-        border-radius: 24px;
+        border-radius: 28px;
+    }
+    .container-inner {
+        padding: 26px 16px;
+        border-radius: 25px;
     }
     .profile-header h1 {
         font-size: 26px;
     }
     .avatar-container {
-        width: 110px;
-        height: 110px;
+        width: 112px;
+        height: 112px;
     }
     .custom-btn {
-        padding: 14px 16px;
-        font-size: 14px;
-    }
-    .copy-box {
-        padding: 12px 14px;
-    }
-    .copy-box .value {
+        padding: 13px 14px;
         font-size: 14px;
     }
 }

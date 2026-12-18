@@ -1,150 +1,156 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-        <meta property="title" content="MEDO STORE | الصفحة الرسمية">
-<meta property="description" content="متجرك الأول لشحن الألعاب وخدمات السوشيال ميديا والدعم الفني">
-  <meta charset="UTF-8">
-  <title>Medo Store</title>
-  
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-17M2XHSRW9"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-17M2XHSRW9');
-  </script>
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="title" content="MEDO STORE | الصفحة الرسمية">
+    <meta property="description" content="متجرك الأول لشحن الألعاب وخدمات السوشيال ميديا والدعم الفني">
     <title>MEDO STORE | الصفحة الرسمية</title>
-    <!-- ربط خط عربي أنيق (Cairo) -->
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-17M2XHSRW9"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-17M2XHSRW9');
+    </script>
+
+    <!-- خط عربي أنيق (Cairo) -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-    <!-- ربط أيقونات FontAwesome -->
+    <!-- أيقونات FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- مكتبة Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <!-- ملف الـ CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="bg-glow-effects"></div>
+    <!-- خلفية 3D بطابع جيمنج خفيف ومستتر -->
+    <canvas id="bg-3d" aria-hidden="true"></canvas>
 
-    <div class="container">
-        <!-- الهيدر أو رأس الصفحة (اللجو والاسم مع علامة التوثيق المتحركة) -->
-        <header class="profile-header">
-            <div class="avatar-container">
-                <div class="glow-effect"></div>
-                <!-- مكان الشعار أو صورتك -->
-                <img src="800114626_18078757586706573_6938030464174535982_n.jpg" alt="MEDO STORE Logo" class="store-logo" onerror="this.src='https://via.placeholder.com/120/111/00ffcc?text=MEDO'">
-            </div>
-            
-            <div class="store-title-wrapper">
-                 <div class="verified-badge-motion" title="حساب موثق">
-                    <i class="fa-solid fa-check"></i>
+    <!-- إشعار النسخ -->
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>تم نسخ الرقم بنجاح!</span>
+    </div>
+
+    <!-- الحاوية الرئيسية -->
+    <div class="container" id="tiltCard">
+        <div class="container-inner">
+            <!-- الهيدر -->
+            <header class="profile-header layer-3d">
+                <div class="avatar-container">
+                    <div class="glow-effect"></div>
+                    <img src="800114626_18078757586706573_6938030464174535982_n.jpg" alt="MEDO STORE Logo" class="store-logo" onerror="this.src='https://via.placeholder.com/130/111/d4af37?text=MEDO'">
                 </div>
-                <h1>MEDO STORE</h1>
-                <!-- علامة التوثيق المتحركة (Motion) -->
-               
-            </div>
 
-            <p class="tagline">متجرك الأول لشحن اللعاب والتطيبقات ⚡</p>
-            <div class="status-badge">
-                <span class="pulse"></span> متاح الآن للخدمات والدعم
-            </div>
-        </header>
-
-        <!-- قسم وسائل التواصل الاجتماعي -->
-        <section class="links-section">
-            <h2><i class="fa-solid fa-share-nodes"></i> تواصل معنا مباشرة</h2>
-            
-            <a href="https://wa.me/201002763474" target="_blank" class="custom-btn whatsapp-btn">
-                <i class="fa-brands fa-whatsapp"></i>
-                <span>تواصل واتساب (رقمي الخاص)</span>
-                <i class="fa-solid fa-chevron-left arrow"></i>
-            </a>
-
-            <a href="https://whatsapp.com/channel/0029Vb7oSsGEQIatMi7n7u3V" target="_blank" class="custom-btn channel-btn">
-                <i class="fa-solid fa-bullhorn"></i>
-                <span>انضم لقناة الواتساب الرسمية</span>
-                <i class="fa-solid fa-chevron-left arrow"></i>
-            </a>
-
-            <a href="https://www.facebook.com/share/g/1F7TS8Mrqt/" target="_blank" class="custom-btn fb-btn">
-                <i class="fa-brands fa-facebook"></i>
-                <span>جروب الفيس بوك الرسمي</span>
-                <i class="fa-solid fa-chevron-left arrow"></i>
-            </a>
-
-            <a href="https://www.instagram.com/mohamed.elsa7ed?stkn=Z24xdmxyZGpteWUy" target="_blank" class="custom-btn insta-btn">
-                <i class="fa-brands fa-instagram"></i>
-                <span>تابعنا على إنستجرام</span>
-                <i class="fa-solid fa-chevron-left arrow"></i>
-            </a>
-            <a href="tg://resolve?domain=MEDO_ST7RE" target="_blank" class="custom-btn telegram-btn">
-                <i class="fa-brands fa-telegram"></i>
-                <span>تواصل معنا على تليجرام</span>
-                <i class="fa-solid fa-chevron-left arrow"></i>
-            </a>
-
-              <a href="https://www.facebook.com/share/1Jiw9eRZtZ/" target="_blank" class="custom-btn fb-btn">
-                <i class="fa-brands fa-facebook"></i>
-                <span>صفحه الفيس بوك الرسمي</span>
-                <i class="fa-solid fa-chevron-left arrow"></i>
-            </a>
-        </section>
-
-        <!-- قسم الدفع والإنستا باي -->
-     <!-- قسم الدفع والإنستا باي -->
-        <section class="links-section payment-section">
-            <h2><i class="fa-solid fa-wallet"></i> طرق الدفع المتاحة</h2>
-
-            <!-- فودافون كاش / محفظة -->
-            <div class="copy-box">
-                <div class="info">
-                    <i class="fa-solid fa-mobile-screen-button"></i>
-                    <div>
-                        <span class="label">اتصالات كاش (محفظة)</span>
-                        <span class="value" id="cashNumber">01128416672</span>
+                <div class="store-title-wrapper">
+                    <h1>MEDO STORE</h1>
+                    <div class="verified-badge-motion" title="حساب موثق">
+                        <i class="fa-solid fa-check"></i>
                     </div>
                 </div>
-                <button class="copy-btn" onclick="copyText('cashNumber', this)">
-                    <i class="fa-regular fa-copy"></i> نسخ
-                </button>
-            </div>
 
-            <!-- إنستا باي (رقم الحساب / الهاتف) -->
-            <div class="copy-box">
-                <div class="info">
-                    <i class="fa-solid fa-building-columns"></i>
-                    <div>
-                        <span class="label">إنستا باي  </span>
-                        <span class="value" id="instaPhone">01128416672</span>
-                    </div>
+                <p class="tagline">متجرك الأول لشحن الألعاب والتطبيقات ⚡</p>
+                <div class="status-badge">
+                    <span class="pulse"></span> متاح الآن للخدمات والدعم
                 </div>
-                <button class="copy-btn" onclick="copyText('instaPhone', this)">
-                    <i class="fa-regular fa-copy"></i> نسخ
-                </button>
-            </div>
+            </header>
 
-            <!-- إنستا باي (رابط مباشر يفتح التطبيق) -->
-            <a href="https://ipn.eg/S/mohamedelsayed1072/instapay/2tw0Pc" target="_blank" class="custom-btn instapay-link-btn">
-                <i class="fa-solid fa-bolt"></i>
-                <span>اضغط هنا للتحويل الفوري عبر إنستاباي</span>
-                <i class="fa-solid fa-chevron-left arrow"></i>
-            </a>
-        </section>
+            <!-- قسم وسائل التواصل الاجتماعي -->
+            <section class="links-section layer-3d">
+                <h2><i class="fa-solid fa-share-nodes"></i> تواصل معنا مباشرة</h2>
 
-        <!-- قسم الضمان والثقة -->
-        <section class="links-section guarantee-section">
-            <h2><i class="fa-solid fa-shield-halved"></i> الثقة والأمان</h2>
-            <a href="https://www.facebook.com/share/p/1DcCFHRAjv/" target="_blank" class="custom-btn guarantee-btn">
-                <i class="fa-solid fa-certificate"></i>
-                <span>بوست الضمان وآراء العملاء السابقة</span>
-                <i class="fa-solid fa-chevron-left arrow"></i>
-            </a>
-        </section>
+                <a href="https://wa.me/201002763474" target="_blank" rel="noopener noreferrer" class="custom-btn whatsapp-btn">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>تواصل واتساب (رقمي الخاص)</span>
+                    <i class="fa-solid fa-chevron-left arrow"></i>
+                </a>
 
-        <!-- الفوتر أو أسفل الصفحة -->
-        <footer>
-            <p>جميع الحقوق محفوظة &copy; 2026 <span>MEDO STORE</span></p>
-        </footer>
+                <a href="https://whatsapp.com/channel/0029Vb7oSsGEQIatMi7n7u3V" target="_blank" rel="noopener noreferrer" class="custom-btn channel-btn">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span>انضم لقناة الواتساب الرسمية</span>
+                    <i class="fa-solid fa-chevron-left arrow"></i>
+                </a>
+
+                <a href="https://www.facebook.com/share/g/1F7TS8Mrqt/" target="_blank" rel="noopener noreferrer" class="custom-btn fb-btn">
+                    <i class="fa-brands fa-facebook"></i>
+                    <span>جروب الفيس بوك الرسمي</span>
+                    <i class="fa-solid fa-chevron-left arrow"></i>
+                </a>
+
+                <a href="https://www.instagram.com/mohamed.elsa7ed?stkn=Z24xdmxyZGpteWUy" target="_blank" rel="noopener noreferrer" class="custom-btn insta-btn">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span>تابعنا على إنستجرام</span>
+                    <i class="fa-solid fa-chevron-left arrow"></i>
+                </a>
+
+                <a href="tg://resolve?domain=MEDO_ST7RE" target="_blank" rel="noopener noreferrer" class="custom-btn telegram-btn">
+                    <i class="fa-brands fa-telegram"></i>
+                    <span>تواصل معنا على تليجرام</span>
+                    <i class="fa-solid fa-chevron-left arrow"></i>
+                </a>
+
+                <a href="https://www.facebook.com/share/1Jiw9eRZtZ/" target="_blank" rel="noopener noreferrer" class="custom-btn fb-btn">
+                    <i class="fa-brands fa-facebook"></i>
+                    <span>صفحة الفيس بوك الرسمية</span>
+                    <i class="fa-solid fa-chevron-left arrow"></i>
+                </a>
+            </section>
+
+            <!-- قسم الدفع والإنستا باي -->
+            <section class="links-section payment-section layer-3d">
+                <h2><i class="fa-solid fa-wallet"></i> طرق الدفع المتاحة</h2>
+
+                <div class="copy-box">
+                    <div class="info">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                        <div>
+                            <span class="label">اتصالات كاش (محفظة)</span>
+                            <span class="value" id="cashNumber">01128416672</span>
+                        </div>
+                    </div>
+                    <button type="button" class="copy-btn" onclick="copyText('cashNumber', this)">
+                        <i class="fa-regular fa-copy"></i> نسخ
+                    </button>
+                </div>
+
+                <div class="copy-box">
+                    <div class="info">
+                        <i class="fa-solid fa-building-columns"></i>
+                        <div>
+                            <span class="label">إنستا باي</span>
+                            <span class="value" id="instaPhone">01128416672</span>
+                        </div>
+                    </div>
+                    <button type="button" class="copy-btn" onclick="copyText('instaPhone', this)">
+                        <i class="fa-regular fa-copy"></i> نسخ
+                    </button>
+                </div>
+
+                <a href="https://ipn.eg/S/mohamedelsayed1072/instapay/2tw0Pc" target="_blank" rel="noopener noreferrer" class="custom-btn instapay-link-btn">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>اضغط هنا للتحويل الفوري عبر إنستاباي</span>
+                    <i class="fa-solid fa-chevron-left arrow"></i>
+                </a>
+            </section>
+
+            <!-- قسم الضمان والثقة -->
+            <section class="links-section guarantee-section layer-3d">
+                <h2><i class="fa-solid fa-shield-halved"></i> الثقة والأمان</h2>
+                <a href="https://www.facebook.com/share/p/1DcCFHRAjv/" target="_blank" rel="noopener noreferrer" class="custom-btn guarantee-btn">
+                    <i class="fa-solid fa-certificate"></i>
+                    <span>بوست الضمان وآراء العملاء السابقة</span>
+                    <i class="fa-solid fa-chevron-left arrow"></i>
+                </a>
+            </section>
+
+            <!-- الفوتر -->
+            <footer class="layer-3d">
+                <p>جميع الحقوق محفوظة © 2026 <span>MEDO STORE</span></p>
+            </footer>
+        </div>
     </div>
 
     <!-- ملف الـ JavaScript -->
